@@ -1,5 +1,7 @@
 # Shake to Disclose 🎄
 
+<img src="docs/icon.webp" alt="Shake to Disclose app icon" width="150">
+
 An interactive, satirical 3D Christmas snow globe for Android.
 
 Featuring a golden adaptation of the *Best Friends Forever* sculpture, swirling mock redacted documents, a cozy animated fireplace, twinkling Christmas lights and a music-box soundtrack.
