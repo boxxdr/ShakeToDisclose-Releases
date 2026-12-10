@@ -1,2 +1,42 @@
-# ShakeToDisclose-Releases
-Overlay application to solve meow doku puzzle
+# Shake to Disclose 🎄
+
+An interactive, satirical 3D Christmas snow globe for Android.
+
+Featuring a golden adaptation of the *Best Friends Forever* sculpture, swirling mock redacted documents, a cozy animated fireplace, twinkling Christmas lights and a music-box soundtrack.
+
+## Download
+
+**Version 2.0** · Android 8.0+ · 4.67 MB · Free
+
+[Download the latest signed APK](https://github.com/boxxdr/ShakeToDisclose-Releases/releases/latest/download/ShakeToDisclose.apk)
+
+[Release notes and checksum](https://github.com/boxxdr/ShakeToDisclose-Releases/releases)
+
+The download becomes available when the first release is published.
+
+## How to play
+
+- Shake or gently flick your phone to stir the documents.
+- Tilt your phone to change gravity and move the trapped air pocket.
+- Drag to rotate the globe, pinch to zoom, and tap the glass to disturb nearby papers.
+- Double-tap outside the globe to reset the view.
+- Tap the music button to mute or unmute the music box.
+
+Watch the air pocket break into smaller bubbles and gradually recombine as the liquid settles.
+
+## Installation
+
+1. Download `ShakeToDisclose.apk` from the Releases page.
+2. Open the downloaded APK. Android may ask you to allow your browser or file manager to install unknown apps.
+3. Install, then open **Shake to Disclose**.
+4. You may turn off the install-unknown-apps permission afterward.
+
+The app runs offline and does not request microphone, network or storage permissions. Requires compatible OpenGL ES 2.0 graphics; performance on older devices may vary. Updates use the same application ID and signing certificate.
+
+## Credits and disclaimer
+
+The sculpture geometry is adapted from [Best Friends Forever](https://commons.wikimedia.org/wiki/File:Best_Friends_Forever.stl), by [The Secret Handshake](https://www.thesecrethandshake.com/thefiles), published under CC0 1.0. The original model has been optimized for mobile rendering. Music is a synthesized arrangement of the public-domain song *Jingle Bells*.
+
+This is an independent satirical entertainment app, not affiliated with the artists or depicted people. The paper textures are fictional mock documents, not authentic case records. The artwork is satire, not evidence of wrongdoing.
+
+This repository distributes the finished APK; application source code is not published here.
