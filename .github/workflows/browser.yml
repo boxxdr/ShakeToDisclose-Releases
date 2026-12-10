@@ -1,0 +1,33 @@
+name: Prepare browser globe assets
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/browser.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract verified assets from original signed v2.0 APK
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 'https://github.com/boxxdr/ShakeToDisclose-Releases/releases/download/v2.0/ShakeToDisclose.apk' -o "$RUNNER_TEMP/globe.apk"
+          echo '454f410eb75ad7cb9f5051366541ce6c02bd6c148338117fe47a533f6ff9ff4e  '"$RUNNER_TEMP/globe.apk" | sha256sum -c -
+          unzip -p "$RUNNER_TEMP/globe.apk" assets/globe-assets.js > docs/play/globe-assets.js
+          test -s docs/play/globe-assets.js
+          node --check docs/play/globe-assets.js
+          node --check docs/play/globe.js
+          node --check docs/play/browser.js
+          node -e 'global.window={};require("./docs/play/globe-assets.js");const a=window.globeAssets;if(!a||!a.statue||a.statue.triangleCount<200000||!a.title||!a.colliders)throw Error("Missing original geometry");console.log("Original triangles:",a.statue.triangleCount)'
+      - name: Commit generated original geometry
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/play/globe-assets.js
+          if ! git diff --cached --quiet; then
+            git commit -m "Add original v2.0 sculpture and title assets for browser"
+            git push origin HEAD:main
+          fi
