@@ -2,9 +2,9 @@
 
 <img src="docs/icon.webp" alt="Shake to Disclose app icon" width="150">
 
-An interactive, satirical 3D Christmas snow globe for Android.
+Donald Trump and Jeffrey Epstein, together in a satirical 3D Christmas snow globe for Android.
 
-Featuring a golden adaptation of the *Best Friends Forever* sculpture, swirling mock redacted documents, a cozy animated fireplace, twinkling Christmas lights and a music-box soundtrack.
+Inspired by *Best Friends Forever*, the public art installation by **The Secret Handshake**. Shake your phone and watch hundreds of simulated redacted Epstein-file fragments swirl around the golden statues as Christmas music plays.
 
 ## Download
 
@@ -36,6 +36,8 @@ Watch the air pocket break into smaller bubbles and gradually recombine as the l
 The app runs offline and does not request microphone, network or storage permissions. Requires compatible OpenGL ES 2.0 graphics; performance on older devices may vary. Updates use the same application ID and signing certificate.
 
 ## Credits and disclaimer
+
+**Special thanks to The Secret Handshake for creating the original sculpture and generously making its 3D model available to everyone. This app would not have been possible in its present form without their work.**
 
 The sculpture geometry is adapted from [Best Friends Forever](https://commons.wikimedia.org/wiki/File:Best_Friends_Forever.stl), by [The Secret Handshake](https://www.thesecrethandshake.com/thefiles), published under CC0 1.0. The original model has been optimized for mobile rendering. Music is a synthesized arrangement of the public-domain song *Jingle Bells*.
 
