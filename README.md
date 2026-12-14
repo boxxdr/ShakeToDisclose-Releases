@@ -2,19 +2,25 @@
 
 <img src="docs/icon.webp" alt="Shake to Disclose app icon" width="150">
 
-Donald Trump and Jeffrey Epstein, together in a satirical 3D Christmas snow globe for Android.
+Donald Trump and Jeffrey Epstein, together in a satirical 3D Christmas snow globe for Android and modern web browsers.
 
 Inspired by *Best Friends Forever*, the public art installation by **The Secret Handshake**. Shake your phone and watch hundreds of simulated redacted Epstein-file fragments swirl around the golden statues as Christmas music plays.
 
-## Download
+## Play or download
 
-**Version 2.0** · Android 8.0+ · 4.67 MB · Free
+[Play instantly in your browser](https://boxxdr.github.io/ShakeToDisclose-Releases/play/) · iPhone, iPad, Android, Windows and Mac · No installation
+
+**Android version 2.1.1** · Android 8.0+ · 4.67 MB · Free
 
 [Download the latest signed APK](https://github.com/boxxdr/ShakeToDisclose-Releases/releases/latest/download/ShakeToDisclose.apk)
 
 [Release notes and checksum](https://github.com/boxxdr/ShakeToDisclose-Releases/releases)
 
-The download becomes available when the first release is published.
+SHA-256 of the signed v2.1.1 APK:
+
+`f19d56fa0ebc8df4fd25c7a061cb63d19fc0f7c59e7f925f091f142d2374966c`
+
+Version 2.1.1 adds separate inner and outer glass surfaces and an engraved credits plaque underneath the base. Tilt the globe backwards to reveal it.
 
 ## How to play
 
@@ -43,4 +49,4 @@ The sculpture geometry is adapted from [Best Friends Forever](https://commons.wi
 
 This is an independent satirical entertainment app, not affiliated with the artists or depicted people. The paper textures are fictional mock documents, not authentic case records. The artwork is satire, not evidence of wrongdoing.
 
-This repository distributes the finished APK; application source code is not published here.
+This repository distributes the finished Android APK and hosts the browser edition.
