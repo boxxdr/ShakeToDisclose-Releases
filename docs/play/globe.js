@@ -386,10 +386,10 @@ const creditsTex=texCanvas(2048,2048,(c,w,h)=>{
  metal.addColorStop(0,'#b58135');metal.addColorStop(.32,'#f6dfa5');metal.addColorStop(.65,'#c3964d');metal.addColorStop(1,'#ebc784');
  c.strokeStyle=metal;c.lineWidth=22;c.beginPath();c.arc(mid,mid,956,0,Math.PI*2);c.stroke();
  c.strokeStyle='#a8824b';c.lineWidth=5;c.beginPath();c.arc(mid,mid,929,0,Math.PI*2);c.stroke();
- function line(text,y,size,weight='normal',max=1430,serif=false){
+ function line(text,y,size,weight='normal',max=1430,serif=false,monospace=false){
   c.save();c.translate(mid,y);c.scale(1,1.40);
   c.textAlign='center';c.textBaseline='middle';
-  c.font=weight+' '+size+'px '+(serif?'Georgia, serif':'Arial, sans-serif');
+  c.font=weight+' '+size+'px '+(monospace?'Courier New, monospace':serif?'Georgia, serif':'Arial, sans-serif');
   c.fillStyle='#0c0805';c.fillText(text,1,3,max);
   c.fillStyle='#f4dba0';c.fillText(text,0,0,max);c.restore();
  }
@@ -405,9 +405,9 @@ const creditsTex=texCanvas(2048,2048,(c,w,h)=>{
  rule(1094,670);
  line('DIGITAL DESIGN & DEVELOPMENT',1177,62,'bold',1450);
  line('Greg Martin',1300,118,'bold',1370,true);
- line('boxxdr1@gmail.com',1430,86,'bold',1290);
- line('Niagara Falls, Canada',1540,70,'normal',1130);
- line('Original sculpture model: CC0',1650,58,'normal',1000);
+ // Extra clearance below the name, with a distinct serifed numeral 1.
+ line('boxxdr1@gmail.com',1500,108,'bold',1390,false,true);
+ line('Original sculpture model: CC0',1690,58,'normal',1000);
 });
 // Downward-facing circular face; +Z is the front of the globe, and the
 // top of the inscription when viewed from underneath at the front.
