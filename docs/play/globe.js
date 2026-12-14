@@ -34,7 +34,7 @@ void main(){
  if(mode==6.){gl_FragColor=texture2D(tex,uv);return;}
  if(mode==7.){float a=pow(max(0.,1.-length(uv*2.-1.)),2.1)*.65;gl_FragColor=vec4(.045,.022,.013,a);return;}
  vec3 N=normalize(n),E=normalize(eye-p);
- if(!gl_FrontFacing&&mode!=2.&&mode!=5.&&mode!=9.&&mode!=10.)N=-N;
+ if(!gl_FrontFacing&&mode!=2.&&mode!=5.&&mode!=9.&&mode!=10.&&mode!=11.)N=-N;
  vec3 R=reflect(-E,N);
  float diff=max(0.,dot(N,normalize(vec3(-.48,.83,.54))));
  float facing=clamp(dot(N,E),0.,1.);
@@ -62,6 +62,18 @@ void main(){
   vec3 highlight=mix(vec3(.88,.96,1.),vec3(1.,.73,.40),clamp(warmBand*.85,0.,1.));
   vec3 glassColor=mix(base,highlight,clamp(shine*1.7+fineRim*.40,0.,1.));
   gl_FragColor=vec4(glassColor,opacity);
+ }else if(mode==11.){
+  // Glass/liquid interface: a much weaker secondary reflection than the
+  // air/glass boundary. Its separate radius produces a real inner rim.
+  float xx=dot(N,camRight),yy=dot(N,camUp);
+  float edge=pow(1.-facing,4.2);
+  float line=exp(-pow((xx-(-.70+.46*pow(yy-.13,2.)))/.032,2.))*smoothstep(-.48,-.13,yy)*(1.-smoothstep(.62,.92,yy));
+  vec3 tint=mix(vec3(.72,.84,.91),clamp(env(R),0.,1.),.20);
+  gl_FragColor=vec4(tint,clamp(.004+.29*edge+.15*line,.004,.43));
+ }else if(mode==12.){
+  // Keep the maker's mark readable even in the underside shadow.
+  vec3 t=texture2D(tex,uv).rgb;
+  gl_FragColor=vec4(t*(.90+.10*facing)+env(R)*.016,1.);
  }else if(mode==5.){
   // The small air/liquid interface has a brighter narrow edge and glint.
   vec3 reflection=env(R);
@@ -363,6 +375,47 @@ const plaque=texCanvas(1024,256,(c,w,h)=>{
  c.strokeStyle='#bd9553';c.lineWidth=3;c.strokeRect(29,29,w-58,h-58);
  c.fillStyle='#ecd29b';c.textAlign='center';c.font='bold 27px sans-serif';c.fillText('S H A K E   T O   D I S C L O S E',w/2,209);
 });
+// Full-size maker's plate, not a screen-space overlay. The lettering is
+// vertically elongated to compensate for the existing -.8 radian orbit limit.
+const creditsTex=texCanvas(2048,2048,(c,w,h)=>{
+ const mid=w/2;
+ let g=c.createRadialGradient(mid,mid,80,mid,mid,mid);
+ g.addColorStop(0,'#3b2b20');g.addColorStop(.80,'#271b13');g.addColorStop(1,'#180f0a');
+ c.fillStyle=g;c.fillRect(0,0,w,h);
+ const metal=c.createLinearGradient(0,0,w,h);
+ metal.addColorStop(0,'#b58135');metal.addColorStop(.32,'#f6dfa5');metal.addColorStop(.65,'#c3964d');metal.addColorStop(1,'#ebc784');
+ c.strokeStyle=metal;c.lineWidth=22;c.beginPath();c.arc(mid,mid,956,0,Math.PI*2);c.stroke();
+ c.strokeStyle='#a8824b';c.lineWidth=5;c.beginPath();c.arc(mid,mid,929,0,Math.PI*2);c.stroke();
+ function line(text,y,size,weight='normal',max=1430,serif=false){
+  c.save();c.translate(mid,y);c.scale(1,1.40);
+  c.textAlign='center';c.textBaseline='middle';
+  c.font=weight+' '+size+'px '+(serif?'Georgia, serif':'Arial, sans-serif');
+  c.fillStyle='#0c0805';c.fillText(text,1,3,max);
+  c.fillStyle='#f4dba0';c.fillText(text,0,0,max);c.restore();
+ }
+ function rule(y,half){c.strokeStyle='#b58c48';c.lineWidth=4;c.beginPath();c.moveTo(mid-half,y);c.lineTo(mid+half,y);c.stroke();}
+ line('CHRISTMAS 2026',270,65,'bold',960);
+ line('Shake to Disclose',408,112,'bold',1370,true);
+ rule(500,585);
+ line('Original sculpture: Best Friends Forever',573,62,'normal',1510);
+ line('The Secret Handshake',690,104,'bold',1550,true);
+ line('thesecrethandshake.com',803,77,'bold',1520);
+ line('info@thesecrethandshake.com',906,72,'normal',1510);
+ line('@thesecrethandshakeofficial',1007,72,'normal',1510);
+ rule(1094,670);
+ line('DIGITAL DESIGN & DEVELOPMENT',1177,62,'bold',1450);
+ line('Greg Martin',1300,118,'bold',1370,true);
+ line('boxxdr1@gmail.com',1430,86,'bold',1290);
+ line('Niagara Falls, Canada',1540,70,'normal',1130);
+ line('Original sculpture model: CC0',1650,58,'normal',1000);
+});
+// Downward-facing circular face; +Z is the front of the globe, and the
+// top of the inscription when viewed from underneath at the front.
+const creditsDisk=surface(1,128,(v,u)=>{
+ const a=u*Math.PI*2,x=v*Math.cos(a),z=v*Math.sin(a);
+ return vertex([x,0,z],[0,-1,0],.5+x*.5,.5-z*.5);
+});
+const creditsY=-1.922,creditsRadius=1.665;
 const label=texCanvas(256,128,(c,w,h)=>{c.fillStyle='#e0d3b4';c.fillRect(0,0,w,h);c.strokeStyle='#a42a25';c.lineWidth=4;c.strokeRect(10,30,w-20,68);c.fillStyle='#a42a25';c.font='bold 32px sans-serif';c.textAlign='center';c.fillText('CLASSIFIED',w/2,74);});
 const gold=[.95,.65,.23],goldDark=[.69,.41,.11],wood=[.29,.115,.06],brass=[.85,.56,.18],ivory=[.78,.75,.65];
 const objects=[],colliders=[],obstacles=[];
@@ -393,7 +446,10 @@ for(const foot of assets.feet){
 for(const c of assets.colliders)colliders.push(c);
 function draw(m,M,color,mode,texture){gl.uniformMatrix4fv(U.uModel,false,M);gl.uniformMatrix3fv(U.uNormal,false,normal(M));gl.uniform3fv(U.color,color);gl.uniform1f(U.mode,mode);if(texture)gl.bindTexture(gl.TEXTURE_2D,texture);gl.bindBuffer(gl.ARRAY_BUFFER,m.b);for(let i=0;i<3;i++){gl.enableVertexAttribArray(attr[i]);gl.vertexAttribPointer(attr[i],i===2?2:3,gl.FLOAT,false,32,[0,12,24][i]);}if(m.ib){gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.ib);gl.drawElements(gl.TRIANGLES,m.indexCount,gl.UNSIGNED_SHORT,0);}else gl.drawArrays(gl.TRIANGLES,0,m.count);}
 // Actual deck top = -1.25 + .075 + .032 = -1.143. Horizontal paper has b=0.
+// R stays the liquid/inner radius, preserving the tested particle physics.
 const R=1.68,C=[0,.10,0],floor=-1.142,particles=[],N=300;
+// Scale assumption: 180 mm internal diameter, 3 mm glass wall.
+const GLASS_THICKNESS=R*3/90,OUTER_R=R+GLASS_THICKNESS;
 const PAPER_COLS=4,PAPER_ROWS=5,PAPER_VERTS=PAPER_COLS*PAPER_ROWS;
 const buf=new Float32Array(N*PAPER_VERTS*8),pm=mesh(buf,true);
 const cell=.115, floorRadius=Math.sqrt((R-.11)**2-(floor-C[1])**2), goldenAngle=Math.PI*(3-Math.sqrt(5));
@@ -669,17 +725,24 @@ function frame(t){
  gl.uniformMatrix4fv(U.uVP,false,vp);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
  // Safe background-only optical pass. Draw it behind all physical objects.
  gl.enable(gl.CULL_FACE);gl.cullFace(gl.FRONT);
- draw(glassSphere,model(C,[R,0,0],[0,R,0],[0,0,R]),[1,1,1],9,festive);
+ draw(glassSphere,model(C,[OUTER_R,0,0],[0,OUTER_R,0],[0,0,OUTER_R]),[1,1,1],9,festive);
  gl.disable(gl.CULL_FACE);
  // Soft ground contact shadow below the base.
  draw(quad,model([0,-1.928,0],[1.95,0,0],[0,0,-1.77],[0,1,0]),[1,1,1],7,null);
  gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);
- for(const o of objects)draw(o.m,o.M,o.color,o.mode,o.texture);renderPaper();
+ for(const o of objects)draw(o.m,o.M,o.color,o.mode,o.texture);
+ // The plaque closes the open underside of the base. Render only from below
+ // so the texture cannot appear through the pedestal when viewed from above.
+ if(eye[1]<creditsY)draw(creditsDisk,model([0,creditsY,0],[creditsRadius,0,0],[0,1,0],[0,0,creditsRadius]),[1,1,1],12,creditsTex);
+ renderPaper();
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.enable(gl.CULL_FACE);gl.cullFace(gl.FRONT);
  drawBubbles();
  // Blend the near-side reflective surface over the visible statues and papers.
  // The sphere mesh is inward-wound, so cull FRONT to select its near side.
- gl.cullFace(gl.FRONT);draw(glassSphere,model(C,[R,0,0],[0,R,0],[0,0,R]),[1,1,1],2,null);
+ gl.cullFace(gl.FRONT);
+ // Composite the weak liquid/glass boundary first, then the outer surface.
+ draw(glassSphere,model(C,[R,0,0],[0,R,0],[0,0,R]),[1,1,1],11,null);
+ draw(glassSphere,model(C,[OUTER_R,0,0],[0,OUTER_R,0],[0,0,OUTER_R]),[1,1,1],2,null);
  gl.disable(gl.CULL_FACE);gl.depthMask(true);gl.disable(gl.BLEND);
 }
 let touches=new Map(),drag=false,start=0,lastTap=0,span=0;const hint=document.getElementById('hint');
